@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { MapPin, Bell, Users, Shield, Eye, Lock, Menu, X, ChevronDown, Smartphone, Radio, Plus } from 'lucide-react'
+import { MapPin, Bell, Users, Shield, Eye, Lock, Menu, X, ChevronDown, Radio, Plus } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -34,16 +34,10 @@ export default function LandingPage() {
             <Link href="#faq" className="hover:text-white transition-colors">
               FAQ
             </Link>
-            <Button size="sm" className="bg-white text-black hover:bg-slate-200 font-bold">
-              Baixar App
-            </Button>
+            <a href="#" className="inline-block">
+              <Image src="/disponivel-google-play-badge.png" alt="Disponível no Google Play" width={120} height={40} className="object-contain" />
+            </a>
           </nav>
-          <div className="md:hidden">
-            <Button variant="ghost" size="icon" className="text-slate-300">
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Menu</span>
-            </Button>
-          </div>
         </div>
       </header>
 
@@ -59,40 +53,49 @@ export default function LandingPage() {
                 Novo Lançamento
               </div>
               <h1 className="text-4xl font-extrabold tracking-tight lg:text-6xl text-white">
-                Segurança em comunidade começa com <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">informação</span>
+                Sua <span className="bg-gradient-to-r from-red-500 to-orange-500" style={{ backgroundImage: 'linear-gradient(90deg,#ef4444,#fb923c)', WebkitBackgroundClip: 'text', color: 'transparent' }}>segurança</span> começa aqui.<br />
+                <span className="text-white">
+                  Mapa de ocorrências em tempo real
+                </span>
               </h1>
               <p className="text-xl text-slate-400 max-w-[600px] mx-auto lg:mx-0">
                 O CrimeTracker conecta moradores para relatar ocorrências, acompanhar alertas e tornar o bairro mais
                 seguro com tecnologia de ponta.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white h-14 px-8 text-lg gap-2 shadow-[0_0_20px_rgba(22,163,74,0.3)] transition-all hover:shadow-[0_0_30px_rgba(22,163,74,0.5)]">
-                    <Smartphone className="w-5 h-5" />
-                    Baixar para Android
-                  </Button>
+                    <Button
+                      size="lg"
+                      className="bg-green-600 hover:bg-green-700 text-white h-14 px-8 text-lg gap-2 shadow-[0_0_28px_rgba(22,163,74,0.45)] transition-all hover:shadow-[0_0_40px_rgba(22,163,74,0.6)] transform pulse-grow"
+                    >
+                      <a href="#" className="inline-block">
+                        <Image src="/disponivel-google-play-badge.png" alt="Disponível no Google Play" width={140} height={40} className="object-contain" />
+                      </a>
+                    </Button>
               </div>
               {/* Estatísticas rápidas (padrão: fundo escuro, números grandes, glow no primeiro) */}
               <div className="mt-6 flex flex-col sm:flex-row items-stretch gap-6 justify-center lg:justify-start w-full max-w-4xl">
                 {/* Card 1 - Usuários (glow vermelho) */}
                 <div className="relative w-full sm:w-1/3 group">
                   <div className="absolute -left-8 -top-6 w-48 h-36 bg-red-600 rounded-2xl opacity-0 group-hover:opacity-30 blur-3xl pointer-events-none transition-opacity duration-300"></div>
-                  <div className="relative p-6 rounded-xl bg-slate-900 border border-slate-800 hover:shadow-[0_30px_80px_rgba(220,38,38,0.38)] transition-shadow duration-300">
+                  <div className="relative p-6 rounded-xl bg-slate-900 border border-transparent hover:shadow-[0_30px_80px_rgba(220,38,38,0.45)] transition-shadow duration-300">
                     <div className="text-4xl md:text-5xl font-extrabold text-red-500 drop-shadow-[0_10px_40px_rgba(220,38,38,0.6)] [text-shadow:0_0_24px_rgba(220,38,38,0.6)]">2.5K+</div>
                     <div className="text-sm text-slate-400 mt-2">Usuários Ativos</div>
                   </div>
                 </div>
 
                 {/* Card 2 - Alertas (laranja) */}
-                <div className="w-full sm:w-1/3">
-                  <div className="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:shadow-[0_30px_80px_rgba(249,115,22,0.38)] transition-shadow duration-300">
+                <div className="relative w-full sm:w-1/3 group">
+                  <div className="absolute -left-8 -top-6 w-48 h-36 bg-orange-500 rounded-2xl opacity-0 group-hover:opacity-30 blur-3xl pointer-events-none transition-opacity duration-300"></div>
+                  <div className="relative p-6 rounded-xl bg-slate-900 border border-transparent hover:shadow-[0_30px_80px_rgba(249,115,22,0.45)] transition-shadow duration-300">
                     <div className="text-4xl md:text-5xl font-extrabold text-orange-400 drop-shadow-[0_10px_40px_rgba(249,115,22,0.6)] [text-shadow:0_0_24px_rgba(249,115,22,0.6)]">350+</div>
                     <div className="text-sm text-slate-400 mt-2">Alertas Hoje</div>
                   </div>
                 </div>
 
                 {/* Card 3 - Segurança (verde) */}
-                <div className="w-full sm:w-1/3">
-                  <div className="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:shadow-[0_30px_80px_rgba(16,185,129,0.38)] transition-shadow duration-300">
+                <div className="relative w-full sm:w-1/3 group">
+                  <div className="absolute -left-8 -top-6 w-48 h-36 bg-emerald-400 rounded-2xl opacity-0 group-hover:opacity-30 blur-3xl pointer-events-none transition-opacity duration-300"></div>
+                  <div className="relative p-6 rounded-xl bg-slate-900 border border-transparent hover:shadow-[0_30px_80px_rgba(16,185,129,0.45)] transition-shadow duration-300">
                     <div className="text-4xl md:text-5xl font-extrabold text-emerald-400 drop-shadow-[0_10px_40px_rgba(16,185,129,0.6)] [text-shadow:0_0_24px_rgba(16,185,129,0.6)]">98%</div>
                     <div className="text-sm text-slate-400 mt-2">Segurança</div>
                   </div>
@@ -481,19 +484,9 @@ export default function LandingPage() {
               Baixe o CrimeTracker e faça parte de uma comunidade mais unida e preparada.
             </p>
             <div className="flex justify-center pt-4">
-              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white h-14 px-10 text-xl rounded-full gap-2 shadow-lg shadow-green-900/20">
-                <Smartphone className="w-6 h-6" />
-                Baixar para Android
-              </Button>
-            </div>
-            <div className="pt-12 flex justify-center opacity-30">
-              <Image
-                src="/logo-white.png"
-                alt="CrimeTracker Logo"
-                width={200}
-                height={50}
-                className="h-12 w-auto object-contain"
-              />
+              <a href="#" className="inline-block">
+                <Image src="/disponivel-google-play-badge.png" alt="Disponível no Google Play" width={160} height={40} className="object-contain" />
+              </a>
             </div>
           </div>
         </section>
